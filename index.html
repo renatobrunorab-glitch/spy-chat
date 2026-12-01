@@ -1,231 +1,176 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChatSpy Pro - Acesso Restrito</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Espião Oficial - Investigação Gratuita</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap');
-        
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: #020617;
-            overflow-x: hidden;
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap');
+        body { font-family: 'Montserrat', sans-serif; background-color: #020617; color: #fff; }
+        .gradiente {
+            background: linear-gradient(90deg, #3b82f6, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
         }
-        .mono { font-family: 'JetBrains Mono', monospace; }
-        
-        .scan-line {
-            width: 100%;
-            height: 2px;
-            background: #3b82f6;
-            position: absolute;
-            top: 0;
-            left: 0;
-            box-shadow: 0 0 15px #3b82f6;
-            animation: scan 2s linear infinite;
-            z-index: 10;
+        .btn-whatsapp {
+            background: linear-gradient(120deg, #008169, #075F56);
+            transition: all 0.3s ease;
         }
-        @keyframes scan {
-            0% { top: 0%; }
-            100% { top: 100%; }
-        }
-        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .whatsapp-glow {
-            box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
-        }
+        .btn-whatsapp:hover { transform: scale(1.05); background: #00a41d; }
+        .btn-disabled { background: #005a4b !important; cursor: not-allowed !important; opacity: 0.7; }
+        .progress-bar-fill { transition: width 0.4s ease-in-out; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
-<body class="text-slate-200 min-h-screen flex items-center justify-center p-4">
+<body class="min-h-screen flex flex-col items-center p-4">
 
-    <div id="app" class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-[2.5rem] shadow-2xl overflow-hidden relative">
+    <!-- SEÇÃO PRINCIPAL -->
+    <div id="main-container" class="w-full max-w-md mt-8 text-center space-y-6">
         
         <!-- HEADER -->
-        <div class="p-6 text-center border-b border-slate-800 bg-slate-900/50 backdrop-blur-md sticky top-0 z-20">
-            <div class="flex justify-center mb-2">
-                <div class="p-2 bg-blue-500/10 rounded-lg">
-                    <i data-lucide="shield-alert" class="text-blue-500 w-6 h-6"></i>
+        <div class="space-y-2">
+            <h1 class="text-2xl font-bold leading-tight">🕵 Você acabou de ganhar uma</h1>
+            <h2 class="text-3xl font-extrabold gradiente uppercase">INVESTIGAÇÃO GRATUITA</h2>
+            <p class="text-sm text-slate-300 px-4">
+                Descubra com quem ele(a) anda conversando... Acesse fotos, vídeos e até mensagens apagadas e veja onde ele(a) está em tempo real.
+            </p>
+            <p class="text-xs font-bold text-blue-400 italic">🔒 Tudo isso sem deixar rastros. 100% invisível.</p>
+        </div>
+
+        <!-- IMAGEM DE IMPACTO -->
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968704.png" class="w-32 mx-auto opacity-80" alt="Spy Icon">
+
+        <!-- AREA DE INPUT -->
+        <div id="input-section" class="bg-slate-900 p-6 rounded-3xl border border-slate-800 shadow-2xl space-y-4 fade-in">
+            <h6 class="font-bold text-sm mb-2">Digite abaixo o número que deseja espionar</h6>
+            
+            <div class="relative">
+                <input id="phoneInput" type="tel" placeholder="(00) 00000-0000" 
+                    class="w-full bg-slate-800 border border-slate-700 rounded-xl py-4 px-4 text-center text-lg font-bold focus:outline-none focus:border-blue-500 transition-all">
+            </div>
+
+            <button id="startBtn" class="btn-whatsapp w-full py-4 rounded-xl text-white font-extrabold text-lg flex items-center justify-center gap-2 btn-disabled" disabled>
+                <i data-lucide="message-circle" class="w-5 h-5"></i> Acessar WhatsApp
+            </button>
+            
+            <p class="text-[10px] text-slate-500 uppercase tracking-widest font-bold">Dados protegidos por criptografia</p>
+        </div>
+
+        <!-- AREA DE PROGRESSO (OCULTA INICIALMENTE) -->
+        <div id="progress-section" class="hidden bg-slate-900 p-6 rounded-3xl border border-slate-800 shadow-2xl space-y-4 fade-in">
+            <div class="w-full bg-slate-800 h-4 rounded-full overflow-hidden">
+                <div id="progressBar" class="progress-bar-fill h-full bg-gradient-to-r from-green-600 to-green-400 w-0"></div>
+            </div>
+            <div id="statusMessages" class="text-left text-xs font-mono space-y-1 h-32 overflow-hidden">
+                <!-- Mensagens de log entrarão aqui -->
+            </div>
+        </div>
+
+        <!-- AREA DE VERIFICAÇÃO DE PERFIL (OCULTA) -->
+        <div id="verify-section" class="hidden bg-slate-900 p-8 rounded-3xl border border-slate-800 shadow-2xl text-center space-y-6 fade-in">
+            <div class="relative w-28 h-28 mx-auto">
+                <img id="profilePic" src="" class="w-full h-full rounded-full border-4 border-green-500 object-cover shadow-lg shadow-green-500/20">
+                <div class="absolute bottom-1 right-1 bg-green-500 p-1 rounded-full border-2 border-slate-900">
+                    <i data-lucide="check" class="text-white w-3 h-3"></i>
                 </div>
             </div>
-            <h1 class="text-lg font-extrabold tracking-tighter text-white uppercase">ChatSpy <span class="text-blue-500">Intelligence</span></h1>
-            <div class="flex items-center justify-center gap-2 mt-1">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                </span>
-                <p class="text-[9px] uppercase tracking-widest text-slate-500 font-bold mono">Status: Sistema Online</p>
+            <h3 class="text-xl font-bold text-white">Alvo Localizado!</h3>
+            <p class="text-sm text-slate-400">Conseguimos acessar os servidores e localizar o perfil. Deseja descriptografar as conversas agora?</p>
+            <button onclick="redirectToCheckout()" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                SIM, LIBERAR ACESSO <i data-lucide="unlock" class="w-5 h-right class="w-5 h-5"></i>
+                </button>
             </div>
         </div>
 
-        <!-- CONTEÚDO DINÂMICO -->
-        <div id="content" class="p-8 min-h-[400px] relative">
-            <!-- Injetado via JS -->
+        <!-- RODAPÉ -->
+        <div class="text-center space-y-4 pb-10">
+            <div class="flex justify-center gap-4 text-[10px] text-slate-500 font-bold uppercase tracking-tighter">
+                <span>Privacidade</span>
+                <span>Termos de Uso</span>
+                <span>Cookies</span>
+            </div>
+            <p class="text-[10px] text-slate-600">© 2026 Espião Oficial - Todos os Direitos Reservados</p>
         </div>
-
     </div>
 
     <script>
         const CONFIG = {
             checkoutUrl: "https://pay.hotmart.com/SEU_LINK_AQUI",
-            apiBase: "https://api.whatsapp.com/api/profile", // Simulação de endpoint de perfil
-            steps: {
-                start: {
-                    title: "Acesso ao Banco de Dados",
-                    text: "Insira o número do alvo com DDD para iniciar a extração de dados e conversas.",
-                    inputPlaceholder: "Ex: 11999998888",
-                    button: "INICIAR VARREDURA"
-                },
-                scanning: {
-                    text: "Conectando ao servidor de mensagens...",
-                    subtext: "Buscando chaves de criptografia..."
-                },
-                verify: {
-                    title: "Alvo Localizado",
-                    text: "Confirmamos a existência do perfil. Deseja descriptografar as conversas deste número?",
-                    button: "SIM, ACESSAR AGORA"
-                },
-                quiz: {
-                    question: "Para liberar o acesso, qual a finalidade do monitoramento?",
-                    options: [
-                        { text: "Segurança Familiar", value: "family" },
-                        { text: "Investigação Particular", value: "invest" },
-                        { text: "Monitoramento Profissional", value: "pro" }
-                    ]
-                },
-                finalLoading: {
-                    text: "Gerando link de acesso...",
-                    subtext: "Sincronizando mensagens em tempo real..."
-                }
-            }
+            messages: [
+                "Conectando ao servidor do WhatsApp...",
+                "Simulando IP via Proxy Seguro...",
+                "Ignorando firewall de segurança...",
+                "Injetando consultas SQL no banco de dados...",
+                "Buscando informações do alvo...",
+                "Quebrando chaves de criptografia...",
+                "Autenticando acesso remoto...",
+                "Acesso concedido! Sincronizando mensagens..."
+            ]
         };
 
-        let state = {
-            step: 'start',
-            phoneNumber: '',
-            profilePic: ''
-        };
+        const phoneInput = document.getElementById('phoneInput');
+        const startBtn = document.getElementById('startBtn');
+        const inputSection = document.getElementById('input-section');
+        const progressSection = document.getElementById('progress-section');
+        const verifySection = document.getElementById('verify-section');
+        const progressBar = document.getElementById('progressBar');
+        const statusMessages = document.getElementById('statusMessages');
+        const profilePic = document.getElementById('profilePic');
 
-        function render() {
-            const content = document.getElementById('content');
-            content.innerHTML = '';
+        // Máscara de Telefone
+        phoneInput.addEventListener('input', function() {
+            let value = this.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
             
-            if (state.step === 'start') {
-                content.innerHTML = `
-                    <div class="text-center fade-in">
-                        <h2 class="text-2xl font-bold text-white mb-4 leading-tight">${CONFIG.steps.start.title}</h2>
-                        <p class="text-slate-400 mb-8 text-sm">${CONFIG.steps.start.text}</p>
-                        <div class="relative mb-6">
-                            <i data-lucide="phone" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 w-5 h-5"></i>
-                            <input type="tel" id="phoneInput" placeholder="${CONFIG.steps.start.inputPlaceholder}" 
-                                class="w-full bg-slate-800 border border-slate-700 rounded-2xl py-4 pl-12 pr-4 text-white focus:outline-none focus:border-blue-500 transition-all mono">
-                        </div>
-                        <button onclick="startScan()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl transition-all transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 group">
-                            ${CONFIG.steps.start.button}
-                            <i data-lucide="search" class="w-5 h-5 group-hover:rotate-12 transition-transform"></i>
-                        </button>
-                    </div>
-                `;
-            } 
+            if (value.length === 11) {
+                value = `(${value.slice(0,2)}) ${value.slice(2,7)}-${value.slice(7)}`;
+                startBtn.classList.remove('btn-disabled');
+                startBtn.disabled = false;
+            } else {
+                startBtn.classList.add('btn-disabled');
+                startBtn.disabled = true;
+            }
+            this.value = value;
+        });
+
+        async function startProcess() {
+            inputSection.classList.add('hidden');
+            progressSection.classList.remove('hidden');
             
-            else if (state.step === 'scanning') {
-                content.innerHTML = `
-                    <div class="text-center fade-in relative py-10">
-                        <div class="scan-line"></div>
-                        <div class="flex justify-center mb-8">
-                            <div class="relative">
-                                <div class="w-24 h-24 rounded-full border-4 border-blue-500/20 border-t-blue-500 animate-spin"></div>
-                                <i data-lucide="database" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-blue-500 w-8 h-8"></i>
-                            </div>
-                        </div>
-                        <h2 class="text-xl font-bold text-white mb-2">${CONFIG.steps.scanning.text}</h2>
-                        <p class="text-slate-500 mono text-xs uppercase tracking-widest">${CONFIG.steps.scanning.subtext}</p>
-                    </div>
-                `;
-            }
-
-            else if (state.step === 'verify') {
-                content.innerHTML = `
-                    <div class="text-center fade-in">
-                        <div class="flex justify-center mb-6">
-                            <div class="relative p-1 rounded-full bg-gradient-to-tr from-blue-500 to-green-400 whatsapp-glow">
-                                <img src="${state.profilePic}" class="w-24 h-24 rounded-full border-4 border-slate-900 object-cover bg-slate-800">
-                                <div class="absolute bottom-0 right-0 bg-green-500 p-1 rounded-full border-2 border-slate-900">
-                                    <i data-lucide="check" class="text-white w-3 h-3"></i>
-                                </div>
-                            </div>
-                        </div>
-                        <h2 class="text-2xl font-bold text-white mb-2">${CONFIG.steps.verify.title}</h2>
-                        <p class="text-slate-400 mb-8 text-sm">${CONFIG.steps.verify.text}</p>
-                        <button onclick="goToStep('quiz')" class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-2xl transition-all transform hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 group">
-                            ${CONFIG.steps.verify.button}
-                            <i data-lucide="unlock" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
-                        </button>
-                    </div>
-                `;
-            }
-
-            else if (state.step === 'quiz') {
-                content.innerHTML = `
-                    <div class="text-center fade-in">
-                        <p class="text-blue-500 text-xs mb-2 uppercase tracking-widest font-bold mono">Validação de Segurança</p>
-                        <h2 class="text-xl font-bold text-white mb-6">${CONFIG.steps.quiz.question}</h2>
-                        <div class="space-y-3">
-                            ${CONFIG.steps.quiz.options.map(opt => `
-                                <button onclick="goToStep('finalLoading')" class="w-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 py-4 px-4 rounded-2xl text-left transition-all hover:border-blue-500 group flex justify-between items-center">
-                                    <span class="font-medium">${opt.text}</span>
-                                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-600 group-hover:text-blue-500"></i>
-                                </button>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            else if (state.step === 'finalLoading') {
-                content.innerHTML = `
-                    <div class="text-center py-10 fade-in">
-                        <div class="flex justify-center mb-6">
-                            <div class="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-                        </div>
-                        <h2 class="text-lg font-bold text-white mb-2">${CONFIG.steps.finalLoading.text}</h2>
-                        <p class="text-slate-500 mono text-xs uppercase tracking-widest">${CONFIG.steps.finalLoading.subtext}</p>
-                    </div>
-                `;
-                setTimeout(() => { window.location.href = CONFIG.checkoutUrl; }, 3000);
-            }
-
-            lucide.createIcons();
-        }
-
-        async function startScan() {
-            const input = document.getElementById('phoneInput').value;
-            if (input.length < 8) {
-                alert("Por favor, insira um número válido.");
-                return;
-            }
-            state.phoneNumber = input;
+            const phone = phoneInput.value.replace(/\D/g, '');
             
-            // Simulação de busca de foto via API
-            // Em um cenário real, usaríamos um serviço de enriquecimento de dados.
-            // Aqui usamos o serviço do UI Avatars para simular a foto do alvo se a API falhar
-            state.profilePic = `https://ui-avatars.com/api/?name=${input}&background=random&size=128`;
-            
-            goToStep('scanning');
+            for (let i = 0; i < CONFIG.messages.length; i++) {
+                const msg = document.createElement('p');
+                msg.className = "text-red-500 font-mono";
+                msg.innerText = `> ${CONFIG.messages[i]}`;
+                statusMessages.appendChild(msg);
+                
+                const percent = ((i + 1) / CONFIG.messages.length) * 100;
+                progressBar.style.width = `${percent}%`;
+                
+                await new Promise(resolve => setTimeout(resolve, 600));
+                msg.className = "text-green-500 font-mono";
+            }
+
+            // Simulação de Foto do Alvo
+            profilePic.src = `https://ui-avatars.com/api/?name=${phone}&background=random&size=128`;
             
             setTimeout(() => {
-                goToStep('verify');
-            }, 3500);
+                progressSection.classList.add('hidden');
+                verifySection.classList.remove('hidden');
+            }, 1000);
         }
 
-        function goToStep(step) {
-            state.step = step;
-            render();
+        function redirectToCheckout() {
+            window.location.href = CONFIG.checkoutUrl;
         }
 
-        render();
+        startBtn.addEventListener('click', startProcess);
+        lucide.createIcons();
     </script>
 </body>
 </html>
