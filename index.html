@@ -8,16 +8,34 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=JetBrains+Mono&display=swap');
-        body { font-family: 'Montserrat', sans-serif; background-color: #010409; color: #fff; overflow-x: hidden; }
-        .gradiente { background: linear-gradient(180deg, #fff 0%, #3b82f6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
-        .btn-whatsapp { background: linear-gradient(180deg, #25D366 0%, #128C7E 100%); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); transition: all 0.2s ease; }
+        
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: #010409 !important; 
+            color: #ffffff !important; 
+            margin: 0; 
+            padding: 0;
+        }
+        .gradiente { 
+            background: linear-gradient(180deg, #ffffff 0%, #3b82f6 100%); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            font-weight: 900; 
+        }
+        .btn-whatsapp { 
+            background: linear-gradient(180deg, #25D366 0%, #128C7E 100%) !important; 
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3); 
+            transition: all 0.2s ease; 
+            color: white !important;
+        }
         .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5); }
         .btn-disabled { background: #1e293b !important; cursor: not-allowed !important; opacity: 0.5; box-shadow: none !important; }
         .progress-bar-fill { transition: width 0.4s ease-in-out; }
-        .fade-in { animation: fadeIn 0.5s ease-in; }
+        .fade-in { animation: fadeIn 0.5s ease-in forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        .chat-bubble-left { background-color: #1e293b; border-radius: 0px 15px 15px 15px; }
-        .chat-bubble-right { background-color: #056162; border-radius: 15px 0px 15px 15px; }
+        .chat-bubble-left { background-color: #1e293b; border-radius: 0px 15px 15px 15px; color: white; }
+        .chat-bubble-right { background-color: #056162; border-radius: 15px 0px 15px 15px; color: white; }
+    </style>
 </head>
 <body class="min-h-screen flex flex-col items-center p-4">
 
@@ -35,14 +53,14 @@
                 </div>
             </div>
             
-            <div class="bg-[#0a0f1a] p-6 rounded-[2rem] border border-slate-800/50 shadow-2xl space-y-5 fade-in">
+            <div class="bg-[#0a0f1a] p-6 rounded-[2rem] border border-slate-800 shadow-2xl space-y-5 fade-in">
                 <div class="text-center">
                     <h6 class="font-bold text-xs uppercase tracking-wider text-slate-500">Digite o número do alvo com DDD</h6>
                 </div>
                 <div class="relative">
                     <input id="phoneInput" type="tel" placeholder="(00) 00000-0000" class="w-full bg-[#0f172a] border-2 border-slate-800 rounded-2xl py-5 px-4 text-center text-xl font-black text-white placeholder:text-slate-600 focus:outline-none focus:border-blue-600 transition-all">
                 </div>
-                <button id="startBtn" class="btn-whatsapp w-full py-5 rounded-2xl text-white font-black text-lg flex items-center justify-center gap-3 btn-disabled" disabled>
+                <button id="startBtn" class="btn-whatsapp w-full py-5 rounded-2xl font-black text-lg flex items-center justify-center gap-3 btn-disabled" disabled>
                     <i data-lucide="message-circle" class="w-6 h-6"></i> ACESSAR WHATSAPP
                 </button>
             </div>
@@ -56,7 +74,7 @@
             <div id="statusMessages" class="text-left text-xs font-mono space-y-1 h-40 overflow-hidden"></div>
         </div>
 
-        <!-- ETAPA 2: O RESULTADO (A "MÁGICA") -->
+        <!-- ETAPA 2: O RESULTADO -->
         <div id="step2" class="hidden space-y-6 fade-in">
             <div class="bg-slate-900 p-4 rounded-t-3xl border-t border-l border-r border-slate-800 flex items-center gap-3">
                 <img id="profilePic" src="" class="w-12 h-12 rounded-full border-2 border-green-500 object-cover">
@@ -67,7 +85,6 @@
             </div>
             
             <div id="chatBox" class="bg-slate-900 border border-slate-800 rounded-b-3xl p-4 h-[400px] overflow-y-auto space-y-4 text-left shadow-inner bg-[url('https://user-images.githubusercontent.com/15075759/28706221-08c96088-65d2-11e7-9984-24635927e82b.png')] bg-repeat opacity-90">
-                <!-- Mensagens simuladas entrarão aqui -->
             </div>
 
             <div id="payWall" class="hidden bg-red-900/20 border border-red-500/50 p-6 rounded-3xl text-center space-y-4 fade-in">
@@ -103,7 +120,8 @@
                 { side: 'left', text: "Queria saber se a gente consegue se ver amanhã no mesmo lugar." },
                 { side: 'right', text: "Acho que não dá, vou estar com a família." },
                 { side: 'left', text: "Poxa... mas você prometeu que ia dar um jeito." },
-                { side: 'right', text: "Eu tento{ side: 'left', text: "Não me enrola. Eu sei que você está mentindo." },
+                { side: 'right', text: "Eu tento fazer isso, mas está difícil." },
+                { side: 'left', text: "Não me enrola. Eu sei que você está mentindo." },
                 { side: 'right', text: "Não estou mentindo! Só está difícil agora." },
                 { side: 'left', text: "Tudo bem. Me manda a localização quando puder." },
                 { side: 'right', text: "Tô te mandando agora..." }
